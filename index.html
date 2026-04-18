@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Paw — Pet Health Tracker</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #FFF8F0; color: #212121; }
+    header { background: #FF6B6B; padding: 24px 40px; display: flex; align-items: center; gap: 14px; }
+    header h1 { color: #fff; font-size: 24px; font-weight: 800; }
+    header span { font-size: 32px; }
+    nav { background: #fff; border-bottom: 1px solid #F0E6DC; padding: 0 40px; display: flex; gap: 0; }
+    nav a { display: block; padding: 16px 20px; text-decoration: none; color: #757575; font-size: 14px; font-weight: 600; border-bottom: 3px solid transparent; }
+    nav a:hover, nav a.active { color: #FF6B6B; border-bottom-color: #FF6B6B; }
+    .page { display: none; max-width: 760px; margin: 48px auto; padding: 0 24px 80px; }
+    .page.active { display: block; }
+    h2 { font-size: 30px; font-weight: 800; color: #FF6B6B; margin-bottom: 8px; }
+    .updated { font-size: 13px; color: #9E9E9E; margin-bottom: 36px; }
+    h3 { font-size: 17px; font-weight: 700; color: #212121; margin: 28px 0 8px; }
+    p { font-size: 15px; line-height: 1.7; color: #424242; margin-bottom: 12px; }
+    ul { padding-left: 20px; margin-bottom: 12px; }
+    li { font-size: 15px; line-height: 1.7; color: #424242; margin-bottom: 4px; }
+    a.link { color: #FF6B6B; }
+    .card { background: #fff; border-radius: 18px; border: 1.5px solid #F0E6DC; padding: 28px 32px; margin-bottom: 20px; }
+    .support-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+    @media (max-width: 560px) { .support-grid { grid-template-columns: 1fr; } nav { overflow-x: auto; } header { padding: 20px 20px; } }
+    .badge { display: inline-block; background: #FFE8E0; color: #FF6B6B; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 100px; margin-bottom: 16px; }
+    footer { text-align: center; padding: 40px 24px; color: #BDBDBD; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <span>🐾</span>
+  <h1>My Paw</h1>
+</header>
+
+<nav>
+  <a href="#" class="active" onclick="show('home', this)">Home</a>
+  <a href="#" onclick="show('privacy', this)">Privacy Policy</a>
+  <a href="#" onclick="show('terms', this)">Terms of Use</a>
+  <a href="#" onclick="show('support', this)">Support</a>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="home">
+  <br>
+  <div class="badge">Pet Health App</div>
+  <h2>Your pet's health,<br>always with you.</h2>
+  <p class="updated">Track vaccines, vet visits, medications, and reminders — all offline, all in one place.</p>
+
+  <div class="card">
+    <h3>🗂️ Health Timeline</h3>
+    <p>A chronological record of every health event in your pet's life. Vaccines, vet visits, medications, dewormings, symptoms, and weight logs.</p>
+  </div>
+  <div class="card">
+    <h3>🔔 Smart Reminders</h3>
+    <p>Set alerts for upcoming vaccines, medications, and vet appointments. Never miss an important date again.</p>
+  </div>
+  <div class="card">
+    <h3>📋 Digital Health Card</h3>
+    <p>Your pet's health passport, always ready to share with your vet.</p>
+  </div>
+  <div class="card">
+    <h3>🔒 100% Offline & Private</h3>
+    <p>Your data stays on your device. No account required. No data sold. Ever.</p>
+  </div>
+
+  <p style="margin-top:32px; color:#9E9E9E; font-size:14px;">Available on iOS and Android. &copy; 2026 My Paw. All rights reserved.</p>
+</div>
+
+<!-- PRIVACY POLICY -->
+<div class="page" id="privacy">
+  <h2>Privacy Policy</h2>
+  <p class="updated">Last updated: April 17, 2026</p>
+
+  <h3>1. Overview</h3>
+  <p>My Paw ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and protect information when you use our mobile application.</p>
+
+  <h3>2. Data Stored Locally</h3>
+  <p>All pet health data you enter in My Paw — including pet profiles, health events, reminders, photos, and notes — is stored exclusively on your device using local storage. We do not upload or transmit this data to any server.</p>
+
+  <h3>3. Analytics Data We Collect</h3>
+  <p>With your consent, we collect anonymous, non-identifiable analytics to improve the app. This includes:</p>
+  <ul>
+    <li>App open events and general usage patterns</li>
+    <li>Device type and operating system version</li>
+    <li>Approximate geographic region (country level only)</li>
+    <li>Event types created (e.g., "vaccine added") — never their content</li>
+  </ul>
+  <p>This data is collected only if you granted permission through the App Tracking Transparency prompt (iOS) or equivalent (Android). You can withdraw consent at any time in your device settings.</p>
+
+  <h3>4. Advertising</h3>
+  <p>My Paw may display ads provided by Google AdMob. Google may use device identifiers and, with your consent, location data to show relevant ads. For more information, see <a class="link" href="https://policies.google.com/privacy" target="_blank">Google's Privacy Policy</a>.</p>
+
+  <h3>5. Data We Never Collect</h3>
+  <ul>
+    <li>We never collect names, email addresses, or contact information</li>
+    <li>We never read or upload your photos beyond what you explicitly attach to an event</li>
+    <li>We never sell your data to third parties</li>
+    <li>We never require account registration</li>
+  </ul>
+
+  <h3>6. Third-Party Services</h3>
+  <p>My Paw uses the following third-party services:</p>
+  <ul>
+    <li><strong>Google AdMob</strong> — advertising</li>
+    <li><strong>Supabase</strong> — anonymous analytics aggregation only</li>
+  </ul>
+
+  <h3>7. Children's Privacy</h3>
+  <p>My Paw is not directed to children under 13. We do not knowingly collect personal information from children.</p>
+
+  <h3>8. Changes to This Policy</h3>
+  <p>We may update this policy from time to time. Changes will be reflected on this page with an updated date. Continued use of the app after changes constitutes acceptance.</p>
+
+  <h3>9. Contact</h3>
+  <p>Questions about this policy? Contact us at <a class="link" href="mailto:jeff@mutaworld.com">jeff@mutaworld.com</a></p>
+</div>
+
+<!-- TERMS OF USE -->
+<div class="page" id="terms">
+  <h2>Terms of Use</h2>
+  <p class="updated">Last updated: April 17, 2026</p>
+
+  <h3>1. Acceptance</h3>
+  <p>By downloading or using My Paw, you agree to these Terms of Use. If you do not agree, please do not use the app.</p>
+
+  <h3>2. Description of Service</h3>
+  <p>My Paw is a personal pet health tracking application. It is intended for informational and organizational purposes only.</p>
+
+  <h3>3. Not a Medical Service</h3>
+  <p>My Paw is not a veterinary or medical service. The app does not provide veterinary advice, diagnosis, or treatment. Always consult a licensed veterinarian for your pet's health needs. Do not rely solely on this app in case of a medical emergency.</p>
+
+  <h3>4. Your Responsibilities</h3>
+  <ul>
+    <li>You are responsible for the accuracy of data you enter</li>
+    <li>You are responsible for maintaining backups of your data</li>
+    <li>You must not use the app for any unlawful purpose</li>
+  </ul>
+
+  <h3>5. Intellectual Property</h3>
+  <p>All content, design, graphics, and code in My Paw are owned by or licensed to My Paw. You may not copy, reproduce, or distribute any part of the app without written permission.</p>
+
+  <h3>6. Disclaimer of Warranties</h3>
+  <p>My Paw is provided "as is" without warranties of any kind. We do not guarantee uninterrupted access or that the app will be error-free.</p>
+
+  <h3>7. Limitation of Liability</h3>
+  <p>To the maximum extent permitted by law, My Paw shall not be liable for any indirect, incidental, or consequential damages arising from your use of the app.</p>
+
+  <h3>8. Changes to Terms</h3>
+  <p>We may modify these terms at any time. Continued use of the app after changes constitutes your acceptance of the new terms.</p>
+
+  <h3>9. Governing Law</h3>
+  <p>These terms are governed by the laws of the jurisdiction in which the developer operates, without regard to conflict of law principles.</p>
+
+  <h3>10. Contact</h3>
+  <p>Questions? Contact us at <a class="link" href="mailto:jeff@mutaworld.com">jeff@mutaworld.com</a></p>
+</div>
+
+<!-- SUPPORT -->
+<div class="page" id="support">
+  <h2>Support</h2>
+  <p class="updated">We're here to help with any questions about My Paw.</p>
+
+  <div class="support-grid">
+    <div class="card">
+      <h3>📧 Email Support</h3>
+      <p>Send us your question and we'll get back to you as soon as possible.</p>
+      <p style="margin-top:12px;"><a class="link" href="mailto:jeff@mutaworld.com">jeff@mutaworld.com</a></p>
+    </div>
+    <div class="card">
+      <h3>🐾 About My Paw</h3>
+      <p>Version 1.0.0<br>Available on iOS and Android.<br>&copy; 2026 My Paw</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:8px;">
+    <h3>Frequently Asked Questions</h3>
+
+    <h3 style="margin-top:20px; font-size:15px;">Is my data backed up?</h3>
+    <p>My Paw stores all data locally on your device. We recommend using your device's built-in backup (iCloud or Google Backup) to protect your data. A manual backup option is also available inside the app.</p>
+
+    <h3 style="margin-top:20px; font-size:15px;">Can I use My Paw without internet?</h3>
+    <p>Yes. My Paw works fully offline. An internet connection is only used to load ads and send anonymous analytics (with your permission).</p>
+
+    <h3 style="margin-top:20px; font-size:15px;">How do I delete my data?</h3>
+    <p>You can delete individual pets and events from within the app. To delete all data, uninstall the app from your device.</p>
+
+    <h3 style="margin-top:20px; font-size:15px;">Does My Paw support multiple pets?</h3>
+    <p>Yes. You can add as many pets as you like, each with their own profile and health history.</p>
+
+    <h3 style="margin-top:20px; font-size:15px;">What breeds are supported?</h3>
+    <p>My Paw supports over 40 dog breeds and 20 cat breeds, each with custom avatars.</p>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 My Paw &nbsp;|&nbsp;
+  <a href="#" onclick="show('privacy', document.querySelectorAll('nav a')[1])" style="color:#BDBDBD;">Privacy Policy</a> &nbsp;|&nbsp;
+  <a href="#" onclick="show('terms', document.querySelectorAll('nav a')[2])" style="color:#BDBDBD;">Terms of Use</a> &nbsp;|&nbsp;
+  <a href="mailto:jeff@mutaworld.com" style="color:#BDBDBD;">Contact</a>
+</footer>
+
+<script>
+  function show(pageId, link) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    if (link) link.classList.add('active');
+    window.scrollTo(0, 0);
+    return false;
+  }
+
+  // Handle hash in URL
+  const hash = window.location.hash.replace('#', '');
+  if (['privacy','terms','support'].includes(hash)) {
+    const links = document.querySelectorAll('nav a');
+    const map = { privacy: 1, terms: 2, support: 3 };
+    show(hash, links[map[hash]]);
+  }
+</script>
+
+</body>
+</html>
